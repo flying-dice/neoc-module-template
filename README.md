@@ -44,7 +44,7 @@ cjson and the unit benches with their floor.
 | `tests/spec.rs` | the steps your stories need; the World, the generic steps and the require, types and performance features come with neoc-module-spec |
 | `bench/workloads.lua` | your inputs, defined once: `bench.lua` times them against the reference, `benches/units.rs` counts their instructions and the size stories use them |
 | `bench/bench.lua`, `benches/units.rs` | your operations, the same calls on both sides; your units, plus a floor that isolates the wrapped crate |
-| `README.md` | what the module is for, its API and its numbers |
+| `README.md` | what the module is for, its API, its numbers, and the ["Get the library"](#get-the-library-for-your-readme) section below with your name |
 
 Keep everything else as it is: `.cargo/config.toml`, `.github/workflows/`, `.gitignore`, the two skill submodules and
 their `.claude` links, the licences, the gates in `bench/kit.toml`, the NeoC pins, and rustfmt's and clippy's default style. They are the same in every module, and
@@ -58,6 +58,43 @@ A module is performance aware from its first commit: the bench gates every opera
 warns over 1.1x, the unit benches give instruction counts to compare against a baseline, and both coverage gates hold
 at 100% of `src/` lines. A change is done when all of that passes in CI.
 
+
+
+## Get the library (for your README)
+
+Nothing fetches a native module for its users: Lute's `lute pkg install` gets your source, not your library. Your
+README tells them how to get it by hand. Copy this section into it, with `<name>` replaced by your library's name
+(`[lib] name`) and `<owner>/<repo>` and the version replaced by yours. Each `v<version>` tag publishes these archives
+through `release.yml`. [neoc-vnd-simd-json](https://github.com/flying-dice/neoc-vnd-simd-json#get-the-library) has
+the finished form, and [NeoC's packages guide](https://github.com/flying-dice/neoc/blob/main/_docs/packages/neoc.md) has the
+rest of the user's steps.
+
+````markdown
+## Get the library
+
+Each release has one archive per machine, with a `.sha256` next to it. Download it once per machine, into a `native/`
+folder in your project:
+
+| machine | `t` | `e` |
+|---|---|---|
+| Linux x86-64 | `x86_64-unknown-linux-gnu` | `so` |
+| Linux arm64 | `aarch64-unknown-linux-gnu` | `so` |
+| macOS arm64 | `aarch64-apple-darwin` | `dylib` |
+| macOS x86-64 | `x86_64-apple-darwin` | `dylib` |
+
+```sh
+v=<version> t=x86_64-unknown-linux-gnu e=so   # your machine's row
+a=neoc-<name>-$v-$t.tar.gz
+u=https://github.com/<owner>/<repo>/releases/download/v$v
+curl -fsSLO "$u/$a" && curl -fsSLO "$u/$a.sha256" && shasum -a 256 -c "$a.sha256" &&
+  mkdir -p native && tar xzf "$a" -C native "neoc-<name>.$e" &&
+  mv "native/neoc-<name>.$e" "native/<name>.$e" && rm "$a" "$a.sha256"
+```
+
+Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Then alias it in your project's `.luaurc`
+(`{ "aliases": { "<name>": "./native/<name>" } }`), require it as `require("@<name>")`, and grant it by its file name:
+`neoc run --allow <name> main.luau`. Don't commit `native/`. Native modules aren't supported on Windows.
+````
 
 ## Develop
 
