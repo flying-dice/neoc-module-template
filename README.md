@@ -69,6 +69,10 @@ through `release.yml`. [neoc-vnd-simd-json](https://github.com/flying-dice/neoc-
 the finished form, and [NeoC's packages guide](https://github.com/flying-dice/neoc/blob/main/_docs/packages/neoc.md) has the
 rest of the user's steps.
 
+These steps load the library through an alias, which needs NeoC v0.3.0 or later. This template still builds against
+v0.2.0, which loads libraries by bare name from `package.cpath` ([NeoC version](#neoc-version)), so move your module to
+v0.3.0 before you publish these steps.
+
 ````markdown
 ## Get the library
 
@@ -91,7 +95,7 @@ curl -fsSLO "$u/$a" && curl -fsSLO "$u/$a.sha256" && shasum -a 256 -c "$a.sha256
   mv "native/neoc-<name>.$e" "native/<name>.$e" && rm "$a" "$a.sha256"
 ```
 
-Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Then alias it in your project's `.luaurc`
+Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. With neoc v0.3.0 or later, alias it in your project's `.luaurc`
 (`{ "aliases": { "<name>": "./native/<name>" } }`), require it as `require("@<name>")`, and grant it by its file name:
 `neoc run --allow <name> main.luau`. Don't commit `native/`. Native modules aren't supported on Windows.
 ````
