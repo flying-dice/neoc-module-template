@@ -5,7 +5,7 @@
 <a href="https://github.com/flying-dice/neoc-module-template/actions/runs/48200304249">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/metrics/dashboard.dark.svg">
-    <img alt="Recorded CI snapshot: five jobs passed; feature coverage 100%, unit coverage 100% on both Linux architectures. Click for details." src=".github/metrics/dashboard.light.svg" width="880">
+    <img alt="Recorded CI snapshot: five jobs passed; feature coverage 100%, unit coverage 100% on both Linux architectures. Click for details." src=".github/metrics/dashboard.light.svg" width="420">
   </picture>
 </a>
 
