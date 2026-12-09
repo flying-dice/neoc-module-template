@@ -2,14 +2,14 @@
 
 [![Live CI status](https://github.com/flying-dice/neoc-module-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/flying-dice/neoc-module-template/actions/workflows/ci.yml)
 
-<a href="https://github.com/flying-dice/neoc-module-template/actions/runs/48200304249">
+<a href="https://github.com/flying-dice/neoc-module-template/actions/workflows/ci.yml">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/metrics/dashboard.dark.svg">
-    <img alt="Recorded CI snapshot: five jobs passed; feature coverage 100%, unit coverage 100% on both Linux architectures. Click for details." src=".github/metrics/dashboard.light.svg" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flying-dice/neoc-module-template/metrics/dashboard.dark.svg">
+    <img alt="Recorded CI snapshot: five jobs passed; feature coverage 100%, unit coverage 100% on both Linux architectures. Click for details." src="https://raw.githubusercontent.com/flying-dice/neoc-module-template/metrics/dashboard.light.svg" width="420">
   </picture>
 </a>
 
-Feature coverage measures Rust source lines executed through the Gherkin `.feature` files against the instrumented module; unit coverage measures the same source lines independently through Rust unit tests. Performance shows this module's measured execution times (µs), independently per Linux architecture, across the [6 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/47611934541), [8 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/48120238627) and [9 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/48200304249) main-branch runs. Benchmark scripts, workloads and configuration are identical across these runs; hosted-runner timings may vary. The dashboard is a dated snapshot; the CI badge above is live.
+Feature coverage measures Rust source lines executed through the Gherkin `.feature` files against the instrumented module; unit coverage measures the same source lines independently through Rust unit tests. Performance shows this module's measured execution times (µs), independently per Linux architecture, across the [6 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/47611934541), [8 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/48120238627) and [9 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/48200304249) main-branch runs. Benchmark scripts, workloads and configuration are identical across these runs; hosted-runner timings may vary. The dashboard is read from the repository's dedicated `metrics` branch; it currently displays a seeded snapshot until the shared metrics publisher is released. The CI badge above is live. When using this template, replace the repository name in the badge and dashboard image URLs.
 
 The starting point for a native [NeoC](https://github.com/flying-dice/neoc) module: a Rust crate with a Luau API, built
 as a shared library (`neoc-<name>.so`, `.dylib` on macOS) that `neoc` loads with `require("@<name>")`. It passes the
