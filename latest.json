@@ -1,54 +1,56 @@
 {
-  "run_id": 48200304249,
-  "run_number": 5,
-  "attempt": 1,
-  "commit": "8ee9280511dcbf592367c2f1f670e9ecf396ba9b",
-  "date": "2026-12-09T00:55:15Z",
-  "runtime": "0.3.0",
-  "status": "success",
-  "jobs": {
-    "one NeoC version": "success",
-    "kit (linux/amd64)": "success",
-    "kit (linux/arm64)": "success",
-    "spec (aarch64-apple-darwin)": "success",
-    "spec (x86_64-apple-darwin)": "success"
-  },
-  "platforms": {
-    "amd64": {
-      "coverage": {
-        "features": {
-          "covered": 79,
-          "total": 79
-        },
-        "units": {
-          "covered": 79,
-          "total": 79
+    "attempt": 1, 
+    "jobs": {
+        "one NeoC version": "success", 
+        "kit (linux/amd64)": "success", 
+        "kit (linux/arm64)": "success", 
+        "spec (aarch64-apple-darwin)": "success", 
+        "spec (x86_64-apple-darwin)": "success"
+    }, 
+    "commit": "d89d5ee199c7a58b8b55ee93bce7c917afedd67e", 
+    "run_number": 11, 
+    "platforms": {
+        "arm64": {
+            "coverage": {
+                "units": {
+                    "total": 79, 
+                    "covered": 79
+                }, 
+                "features": {
+                    "total": 79, 
+                    "covered": 79
+                }
+            }, 
+            "timings": {
+                "decode_small": 31.503, 
+                "encode_small": 28.4275, 
+                "decode_large": 3766.7585, 
+                "encode_large": 3295.422
+            }, 
+            "fingerprint": "e8226de0433dc24b26957cabe962d1dbfaab034ea373e9a405c1ed09d10d73f2"
+        }, 
+        "amd64": {
+            "coverage": {
+                "units": {
+                    "total": 79, 
+                    "covered": 79
+                }, 
+                "features": {
+                    "total": 79, 
+                    "covered": 79
+                }
+            }, 
+            "timings": {
+                "decode_small": 21.722, 
+                "encode_small": 18.794, 
+                "decode_large": 2678.6014999999998, 
+                "encode_large": 2179.4425
+            }, 
+            "fingerprint": "8e598d2b40a30f0d86cb3c47766190ac586a945ea8287ce09317da621b030fc6"
         }
-      },
-      "timings": {
-        "decode_small": 21.7,
-        "encode_small": 18.3,
-        "decode_large": 2574.5,
-        "encode_large": 2066.1
-      }
-    },
-    "arm64": {
-      "coverage": {
-        "features": {
-          "covered": 79,
-          "total": 79
-        },
-        "units": {
-          "covered": 79,
-          "total": 79
-        }
-      },
-      "timings": {
-        "decode_small": 22.3,
-        "encode_small": 19.6,
-        "decode_large": 2640.3,
-        "encode_large": 2279.1
-      }
-    }
-  }
+    }, 
+    "run_id": 48281857593, 
+    "status": "success", 
+    "runtime": "0.3.1", 
+    "date": "2026-12-09T10:30:40Z"
 }
