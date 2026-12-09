@@ -1,22 +1,5 @@
 # neoc-module-template
 
-[![Live CI status](https://github.com/flying-dice/neoc-module-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/flying-dice/neoc-module-template/actions/workflows/ci.yml)
-
-<a href="https://github.com/flying-dice/neoc-module-template/actions/workflows/ci.yml">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flying-dice/neoc-module-template/metrics/dashboard.dark.svg">
-    <img alt="Dynamic CI dashboard showing independent feature and unit line coverage, platform validation results and benchmark timings. Click for details." src="https://raw.githubusercontent.com/flying-dice/neoc-module-template/metrics/dashboard.light.svg" width="420">
-  </picture>
-</a>
-
-Feature coverage measures Rust source lines executed through the Gherkin `.feature` files against the instrumented
-module; unit coverage measures the same source lines independently through Rust unit tests. Performance shows this
-module's measured execution times (µs), independently per Linux architecture. The dashboard compares timings
-for matching workloads; hosted-runner timings may vary. It is read from the repository's
-dedicated `metrics` branch, which the shared native-module CI workflow updates after each push or manual run on `main`;
-a measurement that CI could not collect is shown as unavailable. The CI badge above is live. When using this template,
-replace the repository name in the badge and dashboard image URLs.
-
 The starting point for a native [NeoC](https://github.com/flying-dice/neoc) module: a Rust crate with a Luau API, built
 as a shared library (`neoc-<name>.so`, `.dylib` on macOS) that `neoc` loads with `require("@<name>")`. It passes the
 whole of NeoC's module CI as it stands, so a module that keeps it green starts well. On Linux amd64 and arm64 that CI runs the kit's
@@ -38,7 +21,7 @@ print(json.encode({ name = "ada", tags = { "a", "b" } }))
 
 ## Use this template
 
-This template is built against **NeoC v0.3.2**: a module is required through a `.luaurc` alias (`require("@<name>")`) and
+This template is built against **NeoC v0.3.3**: a module is required through a `.luaurc` alias (`require("@<name>")`) and
 granted by its library's name (`--allow <name>`, never the alias). Every module made from it, and every legacy module
 brought over with it ([below](#bring-a-_legacy-repository-over)), starts on that pin and the same reusable CI and
 release workflows.
@@ -115,10 +98,10 @@ Nothing fetches a native module for its users: Lute's `lute pkg install` gets yo
 README tells them how to get it by hand. Copy this section into it, with `<name>` replaced by your library's name
 (`[lib] name`) and `<owner>/<repo>` and the version replaced by yours. Each `v<version>` tag publishes these archives
 through `release.yml`. [neoc-vnd-simd-json](https://github.com/flying-dice/neoc-vnd-simd-json#get-the-library) has
-the finished form, and [NeoC's native-modules guide for v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md)
+the finished form, and [NeoC's native-modules guide for v0.3.3](https://github.com/flying-dice/neoc/blob/v0.3.3/_docs/native-modules/neoc.md)
 has the rest of the user's steps.
 
-These steps load the library through an alias and grant it by name, as NeoC v0.3.2 does (this template builds against
+These steps load the library through an alias and grant it by name, as NeoC v0.3.3 does (this template builds against
 it). A module is granted by its library's name, never by the alias: `--allow <name>`, not `--allow @<name>`.
 
 ````markdown
@@ -148,7 +131,7 @@ Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Alia
 library name, in the project's `neoc.json` (`{ "allow": ["<name>"] }`) or on the command line:
 `neoc run --allow <name> main.luau`. The older bare-name lookup (`require("<name>")` with `LUA_CPATH`) still works in
 v0.3.2 but is deprecated and retired after it. Don't commit `native/`. Native modules aren't supported on Windows.
-[NeoC's native-modules guide for v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md)
+[NeoC's native-modules guide for v0.3.3](https://github.com/flying-dice/neoc/blob/v0.3.3/_docs/native-modules/neoc.md)
 has the rest.
 
 **What the grant means.** A native library has the process's full power: a script that holds `<name>` can do anything
@@ -171,7 +154,7 @@ Every check runs in the neoc module kit, the image of the NeoC version this modu
 root. It builds what it tests and writes reports to `bench/out/`:
 
 ```sh
-kit() { docker run --rm -v "$PWD:/work" -v neoc-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.2 "$@"; }
+kit() { docker run --rm -v "$PWD:/work" -v neoc-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.3 "$@"; }
 kit doctor --strict             # the pins and the DRY rules, as CI checks them; builds nothing
 kit spec                        # bench against cjson, then every feature against the built library
 kit spec --coverage --no-bench  # feature coverage: 100% of src/ lines, through the features alone
@@ -192,9 +175,9 @@ change a module (the story first, baselines before, numbers after), and
 
 ## NeoC version
 
-This module builds against NeoC v0.3.2, pinned in four places that the kit refuses to see differ: `neoc-module` and
-`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.2"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.2`
-with `neoc: 0.3.2`), `release.yml` (`native-module-release.yml@v0.3.2` with `neoc: 0.3.2`) and the kit image (`:0.3.2`,
+This module builds against NeoC v0.3.3, pinned in four places that the kit refuses to see differ: `neoc-module` and
+`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.3"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.3`
+with `neoc: 0.3.3`), `release.yml` (`native-module-release.yml@v0.3.3` with `neoc: 0.3.3`) and the kit image (`:0.3.3`,
 above). To move to a newer NeoC, change all of them together and run `cargo update -p neoc-module -p neoc-module-spec`,
 then regenerate the declarations and run every check. A release builds for Linux x86-64 and arm64 and macOS arm64 and
 x86-64 (the targets of the reusable release workflow, which attaches `neoc-<name>-<version>-<target>.tar.gz` and its
