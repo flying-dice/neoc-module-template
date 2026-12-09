@@ -1,5 +1,16 @@
 # neoc-module-template
 
+[![Live CI status](https://github.com/flying-dice/neoc-module-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/flying-dice/neoc-module-template/actions/workflows/ci.yml)
+
+<a href="https://github.com/flying-dice/neoc-module-template/actions/runs/48200304249">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/metrics/dashboard.dark.svg">
+    <img alt="Recorded CI snapshot: five jobs passed; feature coverage 100%, unit coverage 100% on both Linux architectures. Click for details." src=".github/metrics/dashboard.light.svg" width="880">
+  </picture>
+</a>
+
+Feature coverage measures Rust source lines executed through the Gherkin `.feature` files against the instrumented module; unit coverage measures the same source lines independently through Rust unit tests. The dashboard is a dated snapshot; the CI badge above is live.
+
 The starting point for a native [NeoC](https://github.com/flying-dice/neoc) module: a Rust crate with a Luau API, built
 as a shared library (`neoc-<name>.so`, `.dylib` on macOS) that `neoc` loads with `require("@<name>")`. It passes the
 whole of NeoC's module CI as it stands, so a module that keeps it green starts well. On Linux amd64 and arm64 that CI runs the kit's
