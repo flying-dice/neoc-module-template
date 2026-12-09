@@ -38,7 +38,7 @@ print(json.encode({ name = "ada", tags = { "a", "b" } }))
 
 ## Use this template
 
-This template is built against **NeoC v0.3.1**: a module is required through a `.luaurc` alias (`require("@<name>")`) and
+This template is built against **NeoC v0.3.2**: a module is required through a `.luaurc` alias (`require("@<name>")`) and
 granted by its library's name (`--allow <name>`, never the alias). Every module made from it, and every legacy module
 brought over with it ([below](#bring-a-_legacy-repository-over)), starts on that pin and the same reusable CI and
 release workflows.
@@ -85,7 +85,7 @@ any case) and never has an `@` in it; `kit doctor` refuses both.
 | file | what to write |
 |---|---|
 | `Cargo.toml` | `[package] name = "neoc-<name>"` and its description; `[lib] name = "<name>"`; your crate in `[dependencies]` instead of simd-json, serde and thiserror (keep `features = ["serde"]` on neoc-module only for a serde format) |
-| `bench/kit.toml` | `[module] name = "<name>"`; `[[reference]]`: the library people use for this today, as OpenResty ships it (`kind = "openresty"`, what the example does), plain Lua at a pinned commit (`kind = "lua"`), or, recommended by v0.3.1, a Luau script on Lute (`kind = "lute"` with a `bench.lute.luau` beside `bench.lua`; reported NOT MEASURED on linux/arm64, where Lute's published binary is unoptimised) |
+| `bench/kit.toml` | `[module] name = "<name>"`; `[[reference]]`: the library people use for this today, as OpenResty ships it (`kind = "openresty"`, what the example does), plain Lua at a pinned commit (`kind = "lua"`), or, recommended by v0.3.2, a Luau script on Lute (`kind = "lute"` with a `bench.lute.luau` beside `bench.lua`; reported NOT MEASURED on linux/arm64, where Lute's published binary is unoptimised) |
 | `src/lib.rs` | your API, `#[mlua_ir::module("<name>")] mod api { ... }`, then `neoc_module::module!(<name>, api);`; a ```` ```luau ```` example on every function |
 | `src/<file>.rs`, `src/<file>_tests.rs` | the work, on the raw Lua stack where values are many, and its unit tests (`decode.rs` is the pattern) |
 | `types/<name>.d.luau` | delete `my_module.d.luau`, then `NEOC_REGENERATE=1 cargo test --no-default-features --lib` |
@@ -115,10 +115,10 @@ Nothing fetches a native module for its users: Lute's `lute pkg install` gets yo
 README tells them how to get it by hand. Copy this section into it, with `<name>` replaced by your library's name
 (`[lib] name`) and `<owner>/<repo>` and the version replaced by yours. Each `v<version>` tag publishes these archives
 through `release.yml`. [neoc-vnd-simd-json](https://github.com/flying-dice/neoc-vnd-simd-json#get-the-library) has
-the finished form, and [NeoC's native-modules guide for v0.3.1](https://github.com/flying-dice/neoc/blob/v0.3.1/_docs/native-modules/neoc.md)
+the finished form, and [NeoC's native-modules guide for v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md)
 has the rest of the user's steps.
 
-These steps load the library through an alias and grant it by name, as NeoC v0.3.1 does (this template builds against
+These steps load the library through an alias and grant it by name, as NeoC v0.3.2 does (this template builds against
 it). A module is granted by its library's name, never by the alias: `--allow <name>`, not `--allow @<name>`.
 
 ````markdown
@@ -147,8 +147,8 @@ Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Alia
 `.luaurc` (`{ "aliases": { "<name>": "./native/<name>" } }`), require it as `require("@<name>")`, and grant it by its
 library name, in the project's `neoc.json` (`{ "allow": ["<name>"] }`) or on the command line:
 `neoc run --allow <name> main.luau`. The older bare-name lookup (`require("<name>")` with `LUA_CPATH`) still works in
-v0.3.1 but is deprecated and retired after it. Don't commit `native/`. Native modules aren't supported on Windows.
-[NeoC's native-modules guide for v0.3.1](https://github.com/flying-dice/neoc/blob/v0.3.1/_docs/native-modules/neoc.md)
+v0.3.2 but is deprecated and retired after it. Don't commit `native/`. Native modules aren't supported on Windows.
+[NeoC's native-modules guide for v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md)
 has the rest.
 
 **What the grant means.** A native library has the process's full power: a script that holds `<name>` can do anything
@@ -171,7 +171,7 @@ Every check runs in the neoc module kit, the image of the NeoC version this modu
 root. It builds what it tests and writes reports to `bench/out/`:
 
 ```sh
-kit() { docker run --rm -v "$PWD:/work" -v neoc-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.1 "$@"; }
+kit() { docker run --rm -v "$PWD:/work" -v neoc-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.2 "$@"; }
 kit doctor --strict             # the pins and the DRY rules, as CI checks them; builds nothing
 kit spec                        # bench against cjson, then every feature against the built library
 kit spec --coverage --no-bench  # feature coverage: 100% of src/ lines, through the features alone
@@ -192,9 +192,9 @@ change a module (the story first, baselines before, numbers after), and
 
 ## NeoC version
 
-This module builds against NeoC v0.3.1, pinned in four places that the kit refuses to see differ: `neoc-module` and
-`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.1"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.1`
-with `neoc: 0.3.1`), `release.yml` (`native-module-release.yml@v0.3.1` with `neoc: 0.3.1`) and the kit image (`:0.3.1`,
+This module builds against NeoC v0.3.2, pinned in four places that the kit refuses to see differ: `neoc-module` and
+`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.2"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.2`
+with `neoc: 0.3.2`), `release.yml` (`native-module-release.yml@v0.3.2` with `neoc: 0.3.2`) and the kit image (`:0.3.2`,
 above). To move to a newer NeoC, change all of them together and run `cargo update -p neoc-module -p neoc-module-spec`,
 then regenerate the declarations and run every check. A release builds for Linux x86-64 and arm64 and macOS arm64 and
 x86-64 (the targets of the reusable release workflow, which attaches `neoc-<name>-<version>-<target>.tar.gz` and its
