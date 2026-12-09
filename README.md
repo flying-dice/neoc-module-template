@@ -9,7 +9,7 @@
   </picture>
 </a>
 
-Feature coverage measures Rust source lines executed through the Gherkin `.feature` files against the instrumented module; unit coverage measures the same source lines independently through Rust unit tests. The dashboard is a dated snapshot; the CI badge above is live.
+Feature coverage measures Rust source lines executed through the Gherkin `.feature` files against the instrumented module; unit coverage measures the same source lines independently through Rust unit tests. Performance shows this module's measured execution times (µs), independently per Linux architecture, across the [6 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/47611934541), [8 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/48120238627) and [9 Dec](https://github.com/flying-dice/neoc-module-template/actions/runs/48200304249) main-branch runs. Benchmark scripts, workloads and configuration are identical across these runs; hosted-runner timings may vary. The dashboard is a dated snapshot; the CI badge above is live.
 
 The starting point for a native [NeoC](https://github.com/flying-dice/neoc) module: a Rust crate with a Luau API, built
 as a shared library (`neoc-<name>.so`, `.dylib` on macOS) that `neoc` loads with `require("@<name>")`. It passes the
