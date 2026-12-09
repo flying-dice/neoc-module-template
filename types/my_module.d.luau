@@ -44,7 +44,7 @@ export type my_module = {
 	--- local bad, err = my_module.decode("{bad}")
 	--- assert(bad == nil and err ~= nil and err.kind == "syntax")
 	--- ```
-	decode: (text: string) -> (any, my_module_DecodeError?),
+	decode: (text: string | buffer) -> (any, my_module_DecodeError?),
 	--- Write a value as compact JSON. A table whose keys are exactly 1 to n is an array, an empty table
 	--- is `{}` unless it is an array `decode` returned, and any other table is an object whose number
 	--- keys are written as text.
